@@ -1,0 +1,19 @@
+.services__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.services__grid > li { display: flex; }
+.service { position: relative; display: flex; flex-direction: column; width: 100%; min-height: 290px; padding: 26px; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(18, 26, 46, 0.75), rgba(8, 12, 22, 0.75)); transform-style: preserve-3d; --px: 50%; --py: 50%; transition: border-color 0.5s; }
+.service:hover { border-color: rgba(34, 211, 238, 0.45); }
+.service__spot { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(260px circle at var(--px) var(--py), rgba(34, 211, 238, 0.18), transparent 65%); transition: opacity 0.4s; }
+.service:hover .service__spot { opacity: 1; }
+.service__no { position: absolute; top: 24px; right: 24px; font: 500 0.78rem/1 var(--font-mono); color: var(--text-3); }
+.service__icon { position: relative; display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: auto; border-radius: 18px; color: var(--cyan); background: rgba(47, 107, 255, 0.14); border: 1px solid rgba(91, 140, 255, 0.3); transform: translateZ(40px); transition: transform 0.6s var(--ease), background 0.4s, color 0.4s, box-shadow 0.4s; }
+.service:hover .service__icon { background: var(--grad); color: #03060d; box-shadow: 0 14px 40px -8px rgba(34, 211, 238, 0.6); }
+.service h3 { position: relative; margin: 40px 0 10px; font-size: 1.25rem; letter-spacing: -0.03em; transform: translateZ(24px); }
+.service p { position: relative; color: var(--text-2); font-size: 0.93rem; line-height: 1.55; }
+.service__bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform 0.7s var(--ease); }
+.service:hover .service__bar { transform: scaleX(1); }
+
+.services__cta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; margin-top: 28px; padding: clamp(26px, 4vw, 44px); border-radius: 28px; border: 1px solid var(--line-2); background: linear-gradient(120deg, rgba(47, 107, 255, 0.18), rgba(34, 211, 238, 0.08)); }
+.services__cta h3 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+.services__cta p { margin-top: 8px; color: var(--text-2); }
+@media (max-width: 1080px) { .services__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .services__grid { grid-template-columns: 1fr; } .service { min-height: 230px; } }

@@ -1,0 +1,8 @@
+.split { display: block; }
+.sw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; padding-inline: 0.02em; margin-inline: -0.02em; }
+.sc { display: inline-block; will-change: transform; }
+.sc.grad-text {
+  background-size: calc(var(--n, 1) * 100%) 100%;
+  background-position: calc(var(--i, 0) * 100% / max(var(--n, 1) - 1, 1)) 0;
+  background-repeat: no-repeat;
+}

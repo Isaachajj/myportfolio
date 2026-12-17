@@ -1,0 +1,13 @@
+.stats { padding-block: clamp(40px, 6vw, 80px); }
+.stats__grid { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 28px; overflow: hidden; background: linear-gradient(135deg, rgba(47, 107, 255, 0.1), rgba(34, 211, 238, 0.04)); }
+.stat { padding: clamp(24px, 3.4vw, 46px); border-right: 1px solid var(--line); display: grid; gap: 12px; align-content: space-between; }
+.stat:last-child { border-right: 0; }
+.stat strong { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font: 700 clamp(2.4rem, 5vw, 4.4rem)/1 var(--font-display); letter-spacing: -0.05em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+.stat em { font: 600 clamp(0.9rem, 1.5vw, 1.2rem)/1 var(--font-mono); font-style: normal; letter-spacing: 0; color: var(--cyan); -webkit-text-fill-color: var(--cyan); }
+.stat__label { color: var(--text-2); font-size: 0.92rem; line-height: 1.4; max-width: 220px; }
+.stats__note { margin-top: 16px; color: var(--text-3); font-size: 0.8rem; max-width: 760px; }
+@media (max-width: 900px) {
+  .stats__grid { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(2) { border-right: 0; }
+  .stat:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
+}

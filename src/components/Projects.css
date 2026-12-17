@@ -1,0 +1,58 @@
+.projects { overflow-x: clip; background: linear-gradient(180deg, transparent, rgba(8, 12, 22, 0.8) 12%, rgba(8, 12, 22, 0.8) 88%, transparent); }
+.projects__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(100px, 14vw, 220px); }
+.project { position: relative; min-width: 0; }
+.project__num { position: absolute; z-index: 0; right: -2%; top: -60px; font: 800 clamp(9rem, 26vw, 24rem)/0.8 var(--font-display); letter-spacing: -0.08em; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 30%, transparent); pointer-events: none; user-select: none; will-change: transform; }
+.project > *:not(.project__num) { position: relative; z-index: 1; }
+
+.project__head { max-width: 980px; margin-bottom: clamp(28px, 4vw, 52px); }
+.project__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 22px; }
+.project__index { font: 700 0.85rem/1 var(--font-mono); color: var(--accent); letter-spacing: 0.1em; }
+.project__industry { display: inline-flex; align-items: center; gap: 8px; font: 500 0.78rem/1 var(--font-mono); color: var(--text-2); }
+.project__title { font-size: clamp(2.2rem, 6.2vw, 5.4rem); letter-spacing: -0.045em; line-height: 1; }
+
+.project__stageWrap { perspective: 1200px; will-change: transform; }
+.project__stage { position: relative; transform-style: preserve-3d; --px: 50%; --py: 50%; }
+.project__stage::before { content: ''; position: absolute; inset: 8% 4% -6%; z-index: -1; border-radius: 40px; background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%); filter: blur(50px); opacity: 0.55; }
+.browser { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--line-2); background: #060a14; box-shadow: 0 50px 120px -40px #000, 0 0 0 1px rgba(255, 255, 255, 0.03); }
+.browser__bar { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: linear-gradient(180deg, #0d1424, #0a101d); border-bottom: 1px solid var(--line); }
+.browser__dots { display: flex; gap: 6px; }
+.browser__dots i { width: 10px; height: 10px; border-radius: 50%; background: #2a3556; }
+.browser__dots i:nth-child(1) { background: #ff5f57; } .browser__dots i:nth-child(2) { background: #febc2e; } .browser__dots i:nth-child(3) { background: #28c840; }
+.browser__url { display: inline-flex; align-items: center; gap: 8px; flex: 0 1 auto; min-width: 0; padding: 7px 14px; border-radius: 999px; font: 500 0.76rem/1 var(--font-mono); color: var(--text-2); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color 0.3s, border-color 0.3s; }
+.browser__url:hover { color: var(--cyan); border-color: var(--cyan); }
+.browser__label { margin-left: auto; font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+.browser__view { position: relative; display: block; width: 100%; aspect-ratio: 1600 / 778; overflow: hidden; background: #05080f; }
+.browser__view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; will-change: clip-path, transform; }
+.browser__glare { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(420px circle at var(--px) var(--py), rgba(255, 255, 255, 0.16), transparent 60%); mix-blend-mode: soft-light; }
+.browser__zoom { position: absolute; z-index: 3; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; font: 600 0.74rem/1 var(--font-display); background: rgba(4, 6, 11, 0.78); border: 1px solid var(--line-2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; transform: translateY(8px); transition: opacity 0.4s, transform 0.5s var(--ease); }
+.browser__view:hover .browser__zoom, .browser__view:focus-visible .browser__zoom { opacity: 1; transform: none; }
+
+.thumbs { display: flex; gap: 12px; margin-top: 22px; padding: 4px 2px 12px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.thumb { position: relative; display: grid; gap: 8px; width: 150px; text-align: left; opacity: 0.55; scroll-snap-align: start; transition: opacity 0.4s, transform 0.5s var(--ease); }
+.thumb img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid var(--line); transition: border-color 0.4s, box-shadow 0.4s; }
+.thumb span { font: 500 0.7rem/1.2 var(--font-mono); color: var(--text-2); letter-spacing: 0.04em; }
+.thumb:hover { opacity: 1; transform: translateY(-3px); }
+.thumb.is-active { opacity: 1; }
+.thumb.is-active img { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 10px 30px -8px color-mix(in srgb, var(--accent) 60%, transparent); }
+.thumb.is-active span { color: var(--accent); }
+
+.project__body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(28px, 5vw, 80px); margin-top: clamp(28px, 4vw, 56px); align-items: start; }
+.project__desc { font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.65; color: var(--text); max-width: 640px; }
+.project__facts { display: flex; flex-wrap: wrap; gap: 14px 48px; margin: 28px 0; padding: 20px 0; border-block: 1px solid var(--line); }
+.project__facts dt { font: 500 0.7rem/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); }
+.project__facts dd { margin-top: 8px; font: 700 1.25rem/1.2 var(--font-display); letter-spacing: -0.02em; }
+.project__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+.project__deliv { padding: 26px; border-radius: var(--radius); border: 1px solid var(--line); background: rgba(12, 18, 32, 0.6); }
+.project__deliv h4 { font-size: 1.05rem; margin-bottom: 16px; }
+.project__deliv ul { display: grid; gap: 12px; }
+.project__deliv li { display: flex; gap: 10px; align-items: flex-start; color: var(--text-2); font-size: 0.94rem; line-height: 1.45; }
+.project__deliv li svg { flex: none; margin-top: 2px; color: var(--accent); }
+
+@media (max-width: 900px) {
+  .project__body { grid-template-columns: minmax(0, 1fr); }
+  .browser__bar { padding: 10px 12px; gap: 10px; }
+  .browser__label { display: none; }
+  .browser__zoom { opacity: 1; transform: none; right: 8px; bottom: 8px; padding: 7px 10px; }
+  .thumb { width: 124px; }
+  .project__num { top: -30px; }
+}

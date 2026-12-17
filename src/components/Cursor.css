@@ -1,0 +1,19 @@
+.cursor { position: fixed; inset: 0; z-index: 2000; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+.cursor-live .cursor { opacity: 1; }
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor input, html.has-cursor textarea { cursor: text !important; }
+.cursor__dot, .cursor__ring { position: absolute; left: 0; top: 0; will-change: transform; }
+.cursor__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 14px var(--cyan); }
+.cursor__ring {
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(91, 140, 255, 0.7);
+  display: grid; place-items: center;
+  transition: width 0.4s var(--ease), height 0.4s var(--ease), background 0.3s, border-color 0.3s, opacity 0.3s;
+}
+.cursor__ring span { font: 600 0.72rem/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: #03060d; opacity: 0; transition: opacity 0.25s; }
+.cursor__ring[data-state='link'] { width: 64px; height: 64px; background: rgba(34, 211, 238, 0.1); border-color: var(--cyan); }
+.cursor__ring[data-state='view'] { width: 92px; height: 92px; background: var(--grad); border-color: transparent; }
+.cursor__ring[data-state='view'] span { opacity: 1; }
+.cursor__ring[data-state='text'] { width: 4px; height: 28px; border-radius: 2px; background: var(--cyan); border-color: transparent; }
+.cursor__ring.is-down { width: 28px !important; height: 28px !important; }
+.cursor__ring[data-state='view'] ~ .cursor__dot { opacity: 0; }
+.cursor__dot { transition: opacity 0.2s; }
