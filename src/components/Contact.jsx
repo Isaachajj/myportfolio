@@ -9,6 +9,36 @@ import './Contact.css'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
+function formatSubmission(values) {
+  const name = values.name.trim()
+  const email = values.email.trim()
+  const subject = values.subject.trim() || 'General portfolio enquiry'
+  const message = values.message.trim()
+  const sentAt = new Intl.DateTimeFormat('en-GB', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  }).format(new Date())
+
+  return [
+    '📩 NEW PORTFOLIO ENQUIRY',
+    '━━━━━━━━━━━━━━━━━━━━',
+    '',
+    'SENDER DETAILS',
+    `Name: ${name}`,
+    `Email: ${email}`,
+    '',
+    'PROJECT DETAILS',
+    `Subject: ${subject}`,
+    '',
+    'MESSAGE',
+    message,
+    '',
+    '━━━━━━━━━━━━━━━━━━━━',
+    `Sent: ${sentAt}`,
+    'Via: Portfolio contact form',
+  ].join('\n')
+}
+
 function validate(v) {
   const e = {}
   if (v.name.trim().length < 2) e.name = 'Please enter your name.'
@@ -55,12 +85,14 @@ export default function Contact() {
     const current = channels.find((c) => c.id === channel)
     if (!current?.ok) { setStatus('unconfigured'); return }
 
-    const subject = values.subject.trim() || `Portfolio enquiry from ${values.name.trim()}`
-    const body = `${values.message.trim()}\n\n— ${values.name.trim()}\n${values.email.trim()}`
+    const body = formatSubmission(values)
+    const emailSubject = values.subject.trim()
+      ? `Project enquiry: ${values.subject.trim()}`
+      : `Portfolio enquiry from ${values.name.trim()}`
     if (channel === 'email') {
-      window.location.href = emailLink(subject, body)
+      window.location.href = emailLink(emailSubject, body)
     } else {
-      window.open(whatsappLink(`${subject}\n\n${body}`), '_blank', 'noopener,noreferrer')
+      window.open(whatsappLink(body), '_blank', 'noopener,noreferrer')
     }
     setStatus('sent')
     setValues({ name: '', email: '', subject: '', message: '' })
